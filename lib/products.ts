@@ -584,8 +584,8 @@ export const categories = [
     ]
   },
   {
-    "name": "Glassware Nadir",
-    "slug": "glassware-nadir",
+    "name": "Glassware",
+    "slug": "glassware",
     "image": "/GLASSWARE_NADIR/BARONE_600 ML_NADIR.png",
     "images": [
       "/GLASSWARE_NADIR/ALEMBIC_90 ML_NADIR.png",
@@ -715,14 +715,7 @@ export const categories = [
       "/GLASSWARE_NADIR/WINDSOR_210 ML_NADIR.png",
       "/GLASSWARE_NADIR/WINDSOR_250 ML_NADIR.png",
       "/GLASSWARE_NADIR/WINDSOR_300 ML_NADIR.png",
-      "/GLASSWARE_NADIR/WINDSOR_330 ML_NADIR.png"
-    ]
-  },
-  {
-    "name": "Glassware Ocean",
-    "slug": "glassware-ocean",
-    "image": "/GLASSWARE_OCEAN/SANTE BORDEAUX_OCEAN.png",
-    "images": [
+      "/GLASSWARE_NADIR/WINDSOR_330 ML_NADIR.png",
       "/GLASSWARE_OCEAN/ALASKA BANANA SPLIT DISH_OCEAN.png",
       "/GLASSWARE_OCEAN/ALASKA ICE CREAM CUP_OCEAN.png",
       "/GLASSWARE_OCEAN/ALASKA SODA CUP_OCEAN.png",

@@ -6,6 +6,8 @@ type Props = {
   setFilters: any;
 };
 
+
+
 export default function FilterSidebar({ filters, setFilters }: Props) {
   return (
     <div className="bg-white p-4 rounded-xl shadow space-y-6">

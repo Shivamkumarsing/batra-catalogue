@@ -5,9 +5,14 @@
 export function getProductNameFromImage(img: string, categoryName: string): string {
   let rawFName = img.split('/').pop()?.replace(/\.[^/.]+$/, "") || "";
   
+  // Remove NADIR or OCEAN brand suffix (case-insensitive), preserving trailing parenthetical identifiers e.g. (2)
+  rawFName = rawFName
+    .replace(/[-_\s]?(NADIR|OCEAN)(?=\s*\(\d+\)|$)/gi, "")
+    .replace(/[-_\s]?(NADIR|OCEAN)/gi, "");
+
   // If the filename starts with a number or is just a single number/short string,
   // it might not be descriptive, so we use the category name.
-  if (/^\d+/.test(rawFName) || rawFName.length <= 2) {
+  if (/^\d+/.test(rawFName) || rawFName.trim().length <= 2) {
     rawFName = `Premium ${categoryName}`;
   }
   

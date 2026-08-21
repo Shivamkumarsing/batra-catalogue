@@ -3,20 +3,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Search, Menu, ShoppingBag } from "lucide-react";
-
-const categories = [
-  "Kitchen Utensils",
-  "Equipments & Machinery",
-  "Buffetware",
-  "Bakeware",
-  "Barware",
-  "Chafing Dish",
-  "Tableware",
-  "Crockery and Glassware",
-  "Signages",
-  "Chef Uniform",
-  "Hotel Amenities",
-];
+import { categories } from "@/lib/products";
 
 export default function Navbar() {
   const router = useRouter();
@@ -50,10 +37,6 @@ export default function Navbar() {
     return () =>
       document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  // 🔥 slug generator
-  const getSlug = (cat: string) =>
-    cat.toLowerCase().replace(/&/g, "and").replace(/\s+/g, "-");
 
   return (
     <>
@@ -89,11 +72,11 @@ export default function Navbar() {
             {/* FIRST 6 */}
             {visibleCategories.map((cat) => (
               <Link
-                key={cat}
-                href={`/category/${getSlug(cat)}`}
-                className="hover:text-blue-600 whitespace-nowrap"
+                key={cat.slug}
+                href={`/category/${cat.slug}`}
+                className="hover:text-blue-600 whitespace-nowrap text-gray-700 font-medium"
               >
-                {cat}
+                {cat.name}
               </Link>
             ))}
 
@@ -101,7 +84,7 @@ export default function Navbar() {
             <div className="relative" ref={moreRef}>
               <button
                 onClick={() => setShowMore(!showMore)}
-                className="hover:text-blue-600"
+                className="hover:text-blue-600 font-medium text-gray-700"
               >
                 More ▾
               </button>
@@ -110,12 +93,12 @@ export default function Navbar() {
                 <div className="absolute top-8 left-0 w-60 bg-white shadow-lg border rounded-md z-50 max-h-80 overflow-y-auto">
                   {moreCategories.map((cat) => (
                     <Link
-                      key={cat}
-                      href={`/category/${getSlug(cat)}`}
+                      key={cat.slug}
+                      href={`/category/${cat.slug}`}
                       onClick={() => setShowMore(false)}
-                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700"
+                      className="block px-4 py-2 hover:bg-gray-100 text-gray-700 font-medium"
                     >
-                      {cat}
+                      {cat.name}
                     </Link>
                   ))}
                 </div>
@@ -166,12 +149,12 @@ export default function Navbar() {
             <div className="flex flex-col py-2">
               {categories.map((cat) => (
                 <Link
-                  key={cat}
-                  href={`/category/${getSlug(cat)}`}
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
                   onClick={() => setOpen(false)}
                   className="px-5 py-3 text-[15px] font-medium text-gray-700 hover:bg-gray-50 active:bg-gray-100 border-b border-gray-50"
                 >
-                  {cat}
+                  {cat.name}
                 </Link>
               ))}
             </div>

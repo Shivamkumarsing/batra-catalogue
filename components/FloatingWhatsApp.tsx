@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { categories } from "@/lib/products";
+import { parseProductRouteId } from "@/lib/utils";
 
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
@@ -14,8 +15,7 @@ export default function FloatingWhatsApp() {
     // URL format: /product/slug-index
     if (pathname?.startsWith("/product/")) {
       const id = pathname.split("/").pop() || "";
-      const [slug, indexStr] = id.split("-");
-      const index = parseInt(indexStr);
+      const { slug, index } = parseProductRouteId(id);
       const category = categories.find((c) => c.slug === slug);
       
       if (category && category.images[index]) {

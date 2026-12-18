@@ -1,5 +1,4 @@
 "use client";
-
 import { useRef } from "react";
 import { FileText, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { pdfCatalogs } from "@/lib/pdfCatalogs";

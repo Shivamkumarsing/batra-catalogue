@@ -1,9 +1,13 @@
+import type { Dispatch, SetStateAction } from "react";
+
+type FiltersState = {
+  inStock: boolean;
+  onSale: boolean;
+};
+
 type Props = {
-  filters: {
-    inStock: boolean;
-    onSale: boolean;
-  };
-  setFilters: any;
+  filters: FiltersState;
+  setFilters: Dispatch<SetStateAction<FiltersState>>;
 };
 
 
@@ -26,7 +30,7 @@ export default function FilterSidebar({ filters, setFilters }: Props) {
             type="checkbox"
             checked={filters.onSale}
             onChange={() =>
-              setFilters((prev: any) => ({
+              setFilters((prev) => ({
                 ...prev,
                 onSale: !prev.onSale,
               }))
@@ -41,7 +45,7 @@ export default function FilterSidebar({ filters, setFilters }: Props) {
             type="checkbox"
             checked={filters.inStock}
             onChange={() =>
-              setFilters((prev: any) => ({
+              setFilters((prev) => ({
                 ...prev,
                 inStock: !prev.inStock,
               }))

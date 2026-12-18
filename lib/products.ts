@@ -86,7 +86,7 @@ export const categories = [
       "/Bakeware/CROISSANT CUTTER.png",
       "/Bakeware/CUBE SHAPE BREAD MOULD 2.png",
       "/Bakeware/CUTLET MOULD.png",
-      "/Bakeware/CUTTING MAT.png",
+      "/Bakeware/Cutting Mat.png",
       "/Bakeware/CYLINDRICAL SHAPE BREAD MOULD.png",
       "/Bakeware/Cake Topper.png",
       "/Bakeware/Cake Turn Table.png",

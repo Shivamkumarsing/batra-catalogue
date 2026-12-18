@@ -1,85 +1,100 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import BrandLogo from "@/components/BrandLogo";
+import { GoldCornerBottomLeft, GoldCornerTopRight } from "@/components/GoldLines";
 
 export default function HomePage() {
-  const router = useRouter();
-  const [phone, setPhone] = useState("");
-
-  const handleStart = () => {
-    if (!phone || phone.length < 10) {
-      alert("Please enter a valid phone number to continue.");
-      return;
-    }
-    
-
-    localStorage.setItem("phone", phone);
-
-    router.push("/category");
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] font-sans font-medium text-gray-900 relative overflow-hidden">
-      <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] bg-[#E6F3F1] rounded-full blur-[100px] opacity-60 pointer-events-none"></div>
-      <div className="absolute bottom-[-15%] right-[-10%] w-[40%] h-[40%] bg-gray-200 rounded-full blur-[120px] opacity-50 pointer-events-none"></div>
+    <main className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-[#FAF5EC]">
+      {/* Left: Full-bleed Luxury Commercial Kitchen Photograph */}
+      <section className="relative lg:col-span-6 min-h-[42vh] sm:min-h-[48vh] lg:min-h-screen bg-[#15120F] overflow-hidden">
+        <Image
+          src="/images/hero-kitchen.jpg"
+          alt="Professional stainless steel cookware in a warm commercial kitchen"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover object-center"
+        />
 
-      <div className="bg-white/80 backdrop-blur-xl rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.05)] border border-white p-10 w-full max-w-[440px] text-center relative z-10 mx-5">
-        <div className="mx-auto w-20 h-20 bg-gradient-to-tr from-gray-900 to-gray-600 rounded-2xl shadow-xl flex items-center justify-center text-white mb-8 transform -rotate-6 hover:rotate-0 transition-transform duration-500">
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
-          </svg>
-        </div>
+        {/* Subtle dark gradient at top-left and edges for crisp contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/45 pointer-events-none"
+        />
 
-        <h1 className="text-3xl md:text-4xl font-forum text-[#1A202C] tracking-wide mb-3">
-          Batra Utensils
-        </h1>
+        {/* Top-left Brand Lockup */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="relative z-10 p-6 sm:p-8 lg:p-10"
+        >
+          <BrandLogo variant="horizontal" tone="light" size="md" />
+        </motion.div>
 
-        <p className="text-gray-500 text-sm md:text-[15px] font-normal leading-relaxed mb-10 max-w-[280px] mx-auto">
-          Enter your phone number to access our exclusive premium collections.
-        </p>
+        {/* Bottom-left delicate gold geometric curves */}
+        <GoldCornerBottomLeft className="absolute bottom-0 left-0 w-44 sm:w-56 lg:w-64 opacity-85 z-10" />
+      </section>
 
-        <div className="space-y-6">
-          <div className="relative flex items-center w-full">
-            <div className="absolute left-4 flex items-center gap-2 border-r border-gray-200 pr-3">
-              <span className="text-lg">🇮🇳</span>
-              <span className="text-gray-600 font-semibold text-[15px]">
-                +91
-              </span>
-            </div>
-            <input
-              type="tel"
-              placeholder="Your number..."
-              value={phone}
-              onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, ""))}
-              className="w-full bg-white border border-gray-200 rounded-2xl py-4 pl-24 pr-4 shadow-sm outline-none text-[15px] tracking-wide placeholder-gray-400 focus:border-gray-400 focus:ring-4 focus:ring-gray-100 transition-all font-semibold"
-              maxLength={10}
-            />
+      {/* Right: Warm Cream Editorial Welcome Panel */}
+      <section className="relative lg:col-span-6 bg-cream-radial flex flex-col items-center justify-center px-6 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 lg:border-l lg:border-[#C59F59]/30">
+        {/* Top-right delicate gold geometric curves */}
+        <GoldCornerTopRight className="absolute top-0 right-0 w-44 sm:w-60 lg:w-72 opacity-85" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="relative z-10 w-full max-w-md flex flex-col items-center text-center"
+        >
+          {/* Stacked Gold Monogram + Wordmark */}
+          <BrandLogo variant="stacked" tone="dark" size="lg" />
+
+          {/* Eyebrow Divider */}
+          <div className="w-full max-w-[300px] flex items-center gap-3.5 my-7 sm:my-8">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C59F59]/60 to-[#C59F59]/80" />
+            <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-[#5C4E3E] whitespace-nowrap">
+              Premium Collection
+            </span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C59F59]/60 to-[#C59F59]/80" />
           </div>
 
-          <button
-            onClick={handleStart}
-            className="w-full bg-[#1A202C] hover:bg-black text-white py-4 rounded-2xl text-[15px] tracking-widest font-bold uppercase hover:shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3"
-          >
-            Enter Store
-            <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
+          {/* Welcome Headline */}
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-[#1E1915] leading-[1.15] tracking-tight">
+            Welcome to
+            <br />
+            Batra Utensils
+          </h1>
 
-        <p className="mt-8 text-xs text-gray-400 uppercase tracking-widest font-semibold font-forum">
-          Premium Quality Guaranteed
-        </p>
-      </div>
-    </div>
+          {/* Subtitle */}
+          <p className="mt-4 text-sm sm:text-[15px] text-[#5C5248] leading-relaxed max-w-[290px]">
+            Explore professional kitchenware for every culinary space.
+          </p>
+
+          {/* Primary CTA */}
+          <Link
+            href="/category"
+            className="mt-8 sm:mt-10 w-full max-w-[300px] bg-[#221D18] hover:bg-[#15120F] text-[#E6C57E] border border-[#C59F59]/45 hover:border-[#C59F59] px-8 py-4 rounded-xl text-xs sm:text-[13px] font-semibold tracking-[0.22em] uppercase shadow-[0_14px_34px_rgba(30,25,21,0.18)] hover:shadow-[0_18px_40px_rgba(30,25,21,0.26)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center gap-3 group"
+          >
+            <span>Enter Store</span>
+            <ArrowRight className="w-4 h-4 text-[#C59F59] group-hover:translate-x-1 transition-transform" />
+          </Link>
+
+          {/* Footer Heritage Tagline */}
+          <div className="w-full max-w-[320px] flex items-center gap-3 mt-10 sm:mt-12">
+            <span className="h-px flex-1 bg-[#C59F59]/40" />
+            <span className="text-[11px] font-medium tracking-wide text-[#5C5248] whitespace-nowrap">
+              Premium Quality • Trusted Since 1980
+            </span>
+            <span className="h-px flex-1 bg-[#C59F59]/40" />
+          </div>
+        </motion.div>
+      </section>
+    </main>
   );
 }

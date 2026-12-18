@@ -27,6 +27,7 @@ export default function ProductCard({
       <div className="relative">
         <img
           src={image}
+          alt={name}
           className="w-full h-40 object-cover"
         />
 

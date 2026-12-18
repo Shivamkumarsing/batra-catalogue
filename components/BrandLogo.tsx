@@ -7,6 +7,8 @@ type BrandLogoProps = {
   className?: string;
 };
 
+
+
 export function BrandEmblem({
   className = "w-10 h-10",
   tone = "light",
